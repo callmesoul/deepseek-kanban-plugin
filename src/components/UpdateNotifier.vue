@@ -12,6 +12,9 @@ const props = defineProps<{ api: KanbanApi }>();
 const { isDark } = useDshAppearance();
 
 const TOASTER_ID = 'kanban-updates';
+// 顶部 toast 需要避开 Windows 原生标题栏（DSH 通过 --dsh-frame-chrome-top 发布
+// 标题栏高度，全屏时为 0px，macOS/浏览器下未定义），否则会被窗口控件压住。
+const TOASTER_OFFSET = { top: 'calc(var(--dsh-frame-chrome-top, 0px) + 24px)' };
 const TOAST_ID = 'kanban-plugin-update';
 const POLL_INTERVAL = 2_000;
 const POLL_TIMEOUT = 3 * 60 * 1000;
@@ -202,6 +205,7 @@ onBeforeUnmount(() => {
       :id="TOASTER_ID"
       :theme="isDark ? 'dark' : 'light'"
       position="top-right"
+      :offset="TOASTER_OFFSET"
       rich-colors
     />
   </div>

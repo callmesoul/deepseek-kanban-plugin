@@ -2,6 +2,18 @@
 
 本文件记录项目的重要变更，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循[语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.7.4] - 2026-11-12
+
+### 修复
+
+- 修复看板浮层盖住窗口右上角原生控件（最小化/最大化/关闭）的问题：浮层顶部改为 `top: var(--dsh-frame-chrome-top, 0px)`，在 Windows 下自动让出原生标题栏高度（DSH 全屏时该变量为 `0px`，macOS 与浏览器下未定义即保持贴顶），窗口控件不再被看板内容遮挡。
+- 修复更新提示的右上角 toast 被原生标题栏裁切的问题：`UpdateNotifier` 的 `Toaster` 传入 `offset.top = calc(var(--dsh-frame-chrome-top, 0px) + 24px)`。
+- 浮层底色从 `--dsw-alias-panel-fill`（DSH 中不存在，恒走白色兜底）改为 `--dsw-alias-bg-base`，避免深色主题下浮层挂载瞬间露出白底。
+
+### 变更
+
+- 看板快捷键从 `Ctrl+K`（macOS `Cmd+K`）改为 `Ctrl+Alt+K`（macOS `Cmd+Option+K`）：原组合键与 DSH 的会话搜索 `Mod+K` 冲突，而 `Mod+Shift+K` 是 CodeMirror 的 delete-line 默认绑定，故选用无冲突的 `Alt` 组合。侧边栏入口的 `<kbd>` 徽标、`title`/`aria-label` 与 README 同步更新。
+
 ## [0.7.3] - 2026-11-12
 
 ### 修复

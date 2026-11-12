@@ -45,13 +45,15 @@ function subscribeStore(l: () => void) {
   };
 }
 
-// ── toggle hotkey (Ctrl+K / Cmd+K) ──────────────────────────────────────────
+// ── toggle hotkey (Ctrl+Alt+K / Cmd+Opt+K) ───────────────────────────────────
 let toggleHotkeyCleanup: (() => void) | null = null;
 function setupToggleHotkey(): void {
   toggleHotkeyCleanup?.();
   const onKeydown = (e: KeyboardEvent) => {
+    // Ctrl/Cmd+Alt+K: plain Mod+K is DSH session search, Mod+Shift+K is
+    // CodeMirror's delete-line binding.
     const mod = e.ctrlKey || e.metaKey;
-    if (!mod || e.altKey || e.shiftKey) return;
+    if (!mod || !e.altKey || e.shiftKey) return;
     if (e.key.toLowerCase() !== 'k') return;
     e.preventDefault();
     e.stopPropagation();
@@ -82,7 +84,7 @@ function BoardIcon() {
 }
 
 const IS_MAC = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || '');
-const HOTKEY_LABEL = IS_MAC ? '⌘K' : 'Ctrl+K';
+const HOTKEY_LABEL = IS_MAC ? '⌘⌥K' : 'Ctrl+Alt+K';
 const VIRTUAL_KANBAN_WORKSPACE_ID = 'kanban:virtual-workspace';
 const VIRTUAL_KANBAN_WORKSPACE_TITLE = '看板任务';
 const TASK_SESSION_POLL_INTERVAL = 4_000;
@@ -369,11 +371,17 @@ function KanbanOverlay(props: { kanbanApi: KanbanApi }) {
 
   const panelStyle: React.CSSProperties = {
     position: 'absolute',
-    top: 0,
+    // DSH publishes --dsh-frame-chrome-top for the Windows caption strip (0px
+    // in fullscreen, unset on macOS/plain web) so overlays never paint under
+    // the native window controls.
+    top: 'var(--dsh-frame-chrome-top, 0px)',
     right: 0,
     bottom: 0,
     left: sidebarWidth,
-    background: 'var(--dsw-alias-panel-fill, #fff)',
+    // Match DSH's own content column: rounded top-left corner on Windows,
+    // square elsewhere (the variable is undefined off-Windows).
+    borderTopLeftRadius: 'var(--dsh-windows-content-radius, 0px)',
+    background: 'var(--dsw-alias-bg-base, #fff)',
     color: 'var(--dsw-alias-label-primary, #111)',
     overflow: 'hidden',
     display: 'flex',
