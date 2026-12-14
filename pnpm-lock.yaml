@@ -15,13 +15,13 @@ importers:
         specifier: '>=4.0.1-rc.1 <5.0.0 || >=4.0.2 <5.0.0'
         version: 4.0.1
       '@deepseek-ai/dsh-llm':
-        specifier: '>=0.1.7-rc.1 <0.3.0-0'
+        specifier: '>=0.1.7-rc.1 <0.3.0-0 || ^0.3.0-rc.1'
         version: 0.1.7-rc.2(@deepseek-ai/cordis@4.0.1)
       '@deepseek-ai/dsh-storage-domain':
-        specifier: '>=0.1.7-rc.1 <0.3.0-0'
+        specifier: '>=0.1.7-rc.1 <0.3.0-0 || ^0.3.0-rc.1'
         version: 0.1.7-rc.2(@deepseek-ai/cordis@4.0.1)(@deepseek-ai/dsh-invariants@0.1.7-rc.2(@deepseek-ai/cordis@4.0.1))(@deepseek-ai/dsh-storage@0.1.7-rc.2(@deepseek-ai/cordis@4.0.1))
       '@deepseek-ai/dsh-typert-protocol':
-        specifier: '>=0.1.7-rc.1 <0.3.0-0'
+        specifier: '>=0.1.7-rc.1 <0.3.0-0 || ^0.3.0-rc.1'
         version: 0.1.7-rc.2(@deepseek-ai/cordis@4.0.1)
       dompurify:
         specifier: ^3.4.14

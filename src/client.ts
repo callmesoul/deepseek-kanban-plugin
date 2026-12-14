@@ -384,6 +384,8 @@ function KanbanOverlay(props: { kanbanApi: KanbanApi }) {
     background: 'var(--dsw-alias-bg-base, #fff)',
     color: 'var(--dsw-alias-label-primary, #111)',
     overflow: 'hidden',
+    // The shell.overlay layer is click-through; only the board accepts input.
+    pointerEvents: 'auto',
     display: 'flex',
     flexDirection: 'column',
   };
